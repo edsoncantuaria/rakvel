@@ -1,6 +1,10 @@
 # Rakvel
 
+[English](README.md) · [Português](README.pt-BR.md) · **[Español](README.es.md)**
+
 WMS multi-almacén para operadores logísticos 3PL. Rakvel cubre todo el trayecto del muelle a la factura: recepción contra ASN con lectura de código de barras y putaway dirigido, stock por dirección con lote/vencimiento y kardex, picking en olas con ruta en serpentina, packing con etiqueta Code 128/ZPL y despacho, inventario cíclico ciego y facturación 3PL con memoria de cálculo línea por línea. Varios almacenes, varios depositantes y control de acceso por rol se aplican en el servidor.
+
+![Sistema Rakvel a 1440 px](capturas/sistema-1440.png)
 
 ## Módulos
 
@@ -19,6 +23,15 @@ WMS multi-almacén para operadores logísticos 3PL. Rakvel cubre todo el trayect
 | Auditoría y búsqueda | Trazabilidad de cambios relevantes (quién, cuándo, antes/después) y búsqueda global (Ctrl/Cmd+K) por SKU, EAN, dirección, lote, pedido, ASN, depositante y factura con navegación por teclado. |
 | Panel del almacén | Mapa visual de ocupación por elevación de calle (edificios × niveles coloreados por ocupación/estado, click abre el contenido de la dirección), ventanas de muelle del día, cola de recepción/putaway, olas en curso y vencimientos próximos. Los indicadores usan solo datos reales calculados. |
 | Portal del depositante | Portal de solo lectura para usuarios del depositante: solo su propio stock, pedidos y facturas, garantizado en la API. |
+
+| Recepción (ASN) | Stock | Olas y picking |
+|---|---|---|
+| <img src="capturas/recebimento-1440.png" alt="Recepción en muelle contra ASN con lectura de código de barras" width="440"> | <img src="capturas/estoque-1440.png" alt="Stock por dirección con control de lote y vencimiento" width="440"> | <img src="capturas/ondas-1440.png" alt="Picking en olas con ruta en serpentina" width="440"> |
+| <img src="capturas/packing-1440.png" alt="Packing con etiqueta de volumen Code 128" width="440"> | <img src="capturas/faturamento-1440.png" alt="Facturación 3PL con memoria de cálculo línea por línea" width="440"> | <img src="capturas/landing-inicial-1440.png" alt="Landing pública" width="440"> |
+
+| Sistema (390 px) | Landing (390 px) |
+|---|---|
+| <img src="capturas/sistema-390.png" alt="Sistema a 390 px" width="200"> | <img src="capturas/landing-390.png" alt="Landing a 390 px" width="200"> |
 
 ### Roles (RBAC)
 

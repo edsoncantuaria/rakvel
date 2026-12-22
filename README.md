@@ -1,6 +1,10 @@
 # Rakvel
 
+**[English](README.md)** · [Português](README.pt-BR.md) · [Español](README.es.md)
+
 Multi-warehouse WMS for 3PL logistics operators. Rakvel runs the whole path from the dock to the invoice: receiving against an ASN with barcode reading and directed putaway, address-level stock with lot/expiry control and kardex, wave picking along a serpentine route, packing with Code 128/ZPL labels and dispatch, blind cycle counts and 3PL billing with a line-by-line calculation memory. Multiple warehouses, multiple depositors and role-based access are enforced server side.
+
+![Rakvel system at 1440 px](capturas/sistema-1440.png)
 
 ## Modules
 
@@ -19,6 +23,15 @@ Multi-warehouse WMS for 3PL logistics operators. Rakvel runs the whole path from
 | Audit & search | Audit trail of relevant changes (who, when, before/after) and global search (Ctrl/Cmd+K) across SKU, EAN, address, lot, order, ASN, depositor and invoice with keyboard navigation. |
 | Warehouse panel | Visual occupancy map by rack elevation (buildings × levels colored by occupancy/status, click opens the address content), dock windows of the day, receiving/putaway queue, running waves and upcoming expiries. Indicators use real calculated data only. |
 | Depositor portal | Read-only portal for depositor users: own stock balances, own orders and own invoices only, enforced in the API. |
+
+| Receiving (ASN) | Stock | Waves & picking |
+|---|---|---|
+| <img src="capturas/recebimento-1440.png" alt="Dock receiving against an ASN with barcode reading" width="440"> | <img src="capturas/estoque-1440.png" alt="Address-level stock with lot and expiry control" width="440"> | <img src="capturas/ondas-1440.png" alt="Wave picking along the serpentine route" width="440"> |
+| <img src="capturas/packing-1440.png" alt="Packing with Code 128 volume labels" width="440"> | <img src="capturas/faturamento-1440.png" alt="3PL billing with line-by-line calculation memory" width="440"> | <img src="capturas/landing-inicial-1440.png" alt="Public landing page" width="440"> |
+
+| System (390 px) | Landing (390 px) |
+|---|---|
+| <img src="capturas/sistema-390.png" alt="System at 390 px" width="200"> | <img src="capturas/landing-390.png" alt="Landing page at 390 px" width="200"> |
 
 ### Roles (RBAC)
 

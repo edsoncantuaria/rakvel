@@ -1,6 +1,10 @@
 # Rakvel
 
+[English](README.md) · **[Português](README.pt-BR.md)** · [Español](README.es.md)
+
 WMS multi-galpão para operadores logísticos 3PL. O Rakvel cobre o caminho inteiro da doca à fatura: recebimento contra ASN com leitura de código de barras e putaway dirigido, estoque por endereço com lote/validade e kardex, separação em ondas com rota em serpentina, packing com etiqueta Code 128/ZPL e expedição, inventário cíclico cego e faturamento 3PL com memória de cálculo linha a linha. Vários galpões, vários depositantes e controle de acesso por papel são aplicados no servidor.
+
+![Sistema Rakvel em 1440 px](capturas/sistema-1440.png)
 
 ## Módulos
 
@@ -19,6 +23,15 @@ WMS multi-galpão para operadores logísticos 3PL. O Rakvel cobre o caminho inte
 | Auditoria e busca | Trilha de auditoria de alterações relevantes (quem, quando, antes/depois) e busca global (Ctrl/Cmd+K) por SKU, EAN, endereço, lote, pedido, ASN, depositante e fatura com navegação por teclado. |
 | Painel do galpão | Mapa visual de ocupação por elevação de rua (prédios × níveis coloridos por ocupação/status, clique abre o conteúdo do endereço), janelas de doca do dia, fila de recebimento/putaway, ondas em andamento e vencimentos próximos. Indicadores usam apenas dados reais calculados. |
 | Portal do depositante | Portal somente leitura para usuários do depositante: apenas o próprio estoque, pedidos e faturas, garantido na API. |
+
+| Recebimento (ASN) | Estoque | Ondas e picking |
+|---|---|---|
+| <img src="capturas/recebimento-1440.png" alt="Recebimento na doca contra ASN com leitura de código de barras" width="440"> | <img src="capturas/estoque-1440.png" alt="Estoque por endereço com controle de lote e validade" width="440"> | <img src="capturas/ondas-1440.png" alt="Separação em ondas com rota em serpentina" width="440"> |
+| <img src="capturas/packing-1440.png" alt="Packing com etiqueta de volume Code 128" width="440"> | <img src="capturas/faturamento-1440.png" alt="Faturamento 3PL com memória de cálculo linha a linha" width="440"> | <img src="capturas/landing-inicial-1440.png" alt="Landing page pública" width="440"> |
+
+| Sistema (390 px) | Landing (390 px) |
+|---|---|
+| <img src="capturas/sistema-390.png" alt="Sistema em 390 px" width="200"> | <img src="capturas/landing-390.png" alt="Landing em 390 px" width="200"> |
 
 ### Papéis (RBAC)
 
