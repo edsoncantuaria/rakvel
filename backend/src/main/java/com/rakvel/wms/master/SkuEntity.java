@@ -93,7 +93,12 @@ public class SkuEntity {
     public void setLotControlled(boolean lotControlled) { this.lotControlled = lotControlled; }
     public boolean isExpiryControlled() { return expiryControlled; }
     public void setExpiryControlled(boolean expiryControlled) { this.expiryControlled = expiryControlled; }
-    public ThermalRange getThermalRange() { return thermalRange; }
+    public ThermalRange getThermalRange() {
+        if (thermalRange == null) {
+            thermalRange = new ThermalRange();
+        }
+        return thermalRange;
+    }
     public void setThermalRange(ThermalRange thermalRange) { this.thermalRange = thermalRange; }
     public int getMinStock() { return minStock; }
     public void setMinStock(int minStock) { this.minStock = minStock; }

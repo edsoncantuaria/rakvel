@@ -219,7 +219,8 @@ public class MasterController {
             for (int b = 1; b <= body.buildings(); b++) {
                 for (int n = 1; n <= body.levels(); n++) {
                     for (String pos : positions) {
-                        String code = String.format("%s-R%02d-P%02d-N%d-%s", prefix, s, b, n, pos);
+                        String code = String.format("%s-%s-R%02d-P%02d-N%d-%s",
+                                prefix, zone.getCode(), s, b, n, pos);
                         if (locations.findByCode(code).isPresent()) {
                             skipped++;
                             continue;
@@ -276,16 +277,21 @@ public class MasterController {
 
     private static LocationEntity parseLocationCode(String code) {
         String[] parts = code.split("-");
-        if (parts.length != 5 || !parts[1].matches("R\\d+") || !parts[2].matches("P\\d+")
-                || !parts[3].matches("N\\d+")) {
+        boolean shortForm = parts.length == 5;
+        boolean zonedForm = parts.length == 6;
+        if ((!shortForm && !zonedForm)
+                || !parts[parts.length - 4].matches("R\\d+")
+                || !parts[parts.length - 3].matches("P\\d+")
+                || !parts[parts.length - 2].matches("N\\d+")) {
             throw ApiException.badRequest("invalid_location_code",
-                    "Address must follow the pattern WH-R03-P02-N1-A (street, building, level, position)");
+                    "Address must follow the pattern WH-ZONE-R03-P02-N1-A (street, building, level, position)");
         }
+        int offset = parts.length - 5;
         LocationEntity skeleton = new LocationEntity();
-        skeleton.setStreet(parts[1]);
-        skeleton.setBuilding(parts[2]);
-        skeleton.setLevel(parts[3]);
-        skeleton.setPosition(parts[4]);
+        skeleton.setStreet(parts[1 + offset]);
+        skeleton.setBuilding(parts[2 + offset]);
+        skeleton.setLevel(parts[3 + offset]);
+        skeleton.setPosition(parts[4 + offset]);
         return skeleton;
     }
 

@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { I18nService } from '../../core/i18n.service';
 import { AuthStore } from '../../core/auth.store';
+import { WarehouseStore } from '../../core/warehouse.store';
 import { ApiFailure } from '../../core/api.service';
 import { MarkComponent } from '../../ui/mark';
 import { LangPickerComponent } from '../../ui/flags';
@@ -97,6 +98,7 @@ export class LoginComponent implements OnInit {
 
   i18n = inject(I18nService);
   auth = inject(AuthStore);
+  warehouseStore = inject(WarehouseStore);
   router = inject(Router);
 
   needsSetup = signal(false);
@@ -145,10 +147,13 @@ export class LoginComponent implements OnInit {
     const role = this.auth.role();
     if (role === 'DEPOSITOR') {
       void this.router.navigateByUrl('/portal/stock');
-    } else if (role === 'FINANCE') {
-      void this.router.navigateByUrl('/billing/invoices');
     } else {
-      void this.router.navigateByUrl('/dashboard');
+      void this.warehouseStore.load();
+      if (role === 'FINANCE') {
+        void this.router.navigateByUrl('/billing/invoices');
+      } else {
+        void this.router.navigateByUrl('/dashboard');
+      }
     }
   }
 }

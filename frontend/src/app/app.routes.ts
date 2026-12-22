@@ -25,6 +25,7 @@ export const routes: Routes = [
   { path: 'billing/invoices', canActivate: [financeGuard], loadComponent: () => import('./pages/billing/invoices.component').then(m => m.InvoicesComponent) },
   { path: 'billing/vas', canActivate: [financeGuard], loadComponent: () => import('./pages/billing/vas.component').then(m => m.VasComponent) },
   // admin
+  { path: 'admin/warehouses', canActivate: [authGuard], loadComponent: () => import('./pages/admin/warehouses.component').then(m => m.WarehousesComponent) },
   { path: 'admin/depositors', canActivate: [authGuard], loadComponent: () => import('./pages/admin/depositors.component').then(m => m.DepositorsComponent) },
   { path: 'admin/integrations', canActivate: [authGuard], loadComponent: () => import('./pages/admin/integrations.component').then(m => m.IntegrationsComponent) },
   { path: 'admin/users', canActivate: [authGuard], loadComponent: () => import('./pages/admin/users.component').then(m => m.UsersComponent) },

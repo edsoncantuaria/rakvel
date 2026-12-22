@@ -169,6 +169,32 @@ interface Receipt {
           <dt>{{ i18n.t('common.status') }}</dt><dd>{{ receipt.status }}</dd>
         </dl>
 
+        @if (receipt.lines.length > 0) {
+          <h2 class="section-title">{{ i18n.t('asn.lines') }}</h2>
+          <div class="table-wrap" style="margin-bottom:16px">
+            <table class="rk">
+              <thead><tr>
+                <th>{{ i18n.t('common.sku') }}</th>
+                <th>{{ i18n.t('common.lot') }}</th>
+                <th>{{ i18n.t('common.expiry') }}</th>
+                <th class="num">{{ i18n.t('asn.goodQty') }}</th>
+                <th class="num">{{ i18n.t('asn.damagedQty') }}</th>
+              </tr></thead>
+              <tbody>
+                @for (line of receipt.lines; track line.id) {
+                  <tr>
+                    <td class="mono">{{ line.sku }}</td>
+                    <td class="mono">{{ line.lotCode || '—' }}</td>
+                    <td class="mono">{{ line.expiryDate || '—' }}</td>
+                    <td class="num mono">{{ line.qtyGood }}</td>
+                    <td class="num mono">{{ line.qtyDamaged }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
         @if (receipt.status === 'OPEN') {
           <!-- barcode scan field: autofocus, keeps focus after each read -->
           <div class="field">
@@ -298,7 +324,7 @@ export class AsnsComponent implements OnInit {
   });
 
   async ngOnInit() {
-    await Promise.all([this.master.loadDepositors(), this.load()]);
+    await Promise.all([this.master.loadDepositors(), this.master.loadLocations(), this.load()]);
   }
 
   async load() {

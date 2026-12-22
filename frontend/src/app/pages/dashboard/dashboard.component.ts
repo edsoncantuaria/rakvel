@@ -69,7 +69,7 @@ interface Overview {
                   <span class="map-street-label mono">{{ street.name }}</span>
                   <div class="map-buildings">
                     @for (building of street.buildings; track building.name) {
-                      <div class="map-building" [attr.title]="building.cells[0]?.code">
+                      <div class="map-building" [attr.title]="building.cells.length ? building.cells[0].code : ''">
                         <span class="mono tiny map-b-label">{{ building.name }}</span>
                         @for (cell of building.cells; track cell.code) {
                           <div class="map-cell" [class]="'cell-' + cell.status.toLowerCase()"
@@ -315,6 +315,13 @@ export class DashboardComponent implements OnInit {
   });
 
   async ngOnInit() {
+    if (!this.warehouseStore.current()) {
+      try {
+        await this.warehouseStore.load();
+      } catch {
+        // load() below reports the error in the page panel
+      }
+    }
     await this.load();
   }
 

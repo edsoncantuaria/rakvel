@@ -15,7 +15,7 @@ import com.rakvel.wms.stock.StockEntity;
 import com.rakvel.wms.stock.StockRepository;
 import com.rakvel.wms.stock.StockService;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Profile;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -31,7 +31,7 @@ import java.util.Map;
  * created from scratch through the interface. Never enable in production.
  */
 @Component
-@Profile("demo-seed")
+@ConditionalOnProperty(prefix = "rakvel", name = "seed-demo", havingValue = "true")
 public class DemoSeed implements CommandLineRunner {
 
     private final UserRepository users;

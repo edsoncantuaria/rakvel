@@ -9,7 +9,9 @@ import { IconsModule } from '../../ui/icons.module';
 import {  } from 'lucide-angular';
 import { ModalComponent } from '../../ui/overlay';
 import { ComboComponent } from '../../ui/combo';
-import { NumberFieldComponent } from '../../ui/controls';
+import { NumberFieldComponent, CheckComponent } from '../../ui/controls';
+import { MasterStore } from '../../core/master.store';
+import { Sku } from '../../core/master.store';
 import { CalendarComponent } from '../../ui/calendar';
 
 interface TariffLine {
@@ -37,7 +39,7 @@ interface DepositorRow {
 @Component({
   selector: 'rk-depositors',
   standalone: true,
-  imports: [FormsModule, DecimalPipe, IconsModule, ModalComponent,
+  imports: [FormsModule, DecimalPipe, IconsModule, ModalComponent, CheckComponent,
     ComboComponent, NumberFieldComponent, CalendarComponent],
   template: `
     <div class="page">
@@ -70,6 +72,8 @@ interface DepositorRow {
                     <button type="button" class="btn btn-sm" (click)="openContract(depositor)">
                       <lucide-icon name="file-text" size="13"/> {{ i18n.t('dep.newContract') }}</button>
                   }
+                  <button type="button" class="btn btn-sm" (click)="openSkus(depositor)">
+                    <lucide-icon name="package" size="13"/> {{ i18n.t('skus.new') }}</button>
                 </div>
               </div>
               <dl class="kv">
@@ -118,6 +122,59 @@ interface DepositorRow {
       </rk-modal>
     }
 
+    <!-- SKU registration -->
+    @if (skuDepositor(); as depositor) {
+      <rk-modal class="wide" [title]="i18n.t('skus.title') + ' · ' + depositor.name" (close)="skuDepositor.set(null)">
+        @if (skus().length > 0) {
+          <div class="table-wrap" style="margin-bottom:14px">
+            <table class="rk">
+              <thead><tr>
+                <th>{{ i18n.t('common.sku') }}</th>
+                <th>{{ i18n.t('skus.ean') }}</th>
+                <th>{{ i18n.t('common.unit') }}</th>
+                <th>{{ i18n.t('common.lot') }}</th>
+                <th>{{ i18n.t('common.expiry') }}</th>
+              </tr></thead>
+              <tbody>
+                @for (sku of skus(); track sku.id) {
+                  <tr>
+                    <td class="mono">{{ sku.code }}<div class="tiny muted">{{ sku.description }}</div></td>
+                    <td class="mono tiny">{{ sku.ean || '—' }}</td>
+                    <td>{{ sku.unit }}</td>
+                    <td>@if (sku.lotControlled) {✓}</td>
+                    <td>@if (sku.expiryControlled) {✓}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
+        <h2 class="section-title">{{ i18n.t('skus.new') }}</h2>
+        <div class="form-grid">
+          <div class="field"><label>{{ i18n.t('common.sku') }}</label>
+            <input class="input mono" [(ngModel)]="sCode" /></div>
+          <div class="field"><label>{{ i18n.t('common.description') }}</label>
+            <input class="input" [(ngModel)]="sDesc" /></div>
+          <div class="field"><label>{{ i18n.t('skus.ean') }}</label>
+            <input class="input mono" [(ngModel)]="sEan" /></div>
+          <div class="field"><label>{{ i18n.t('common.unit') }}</label>
+            <input class="input" [(ngModel)]="sUnit" /></div>
+          <div class="field"><label>{{ i18n.t('skus.palletFactor') }}</label>
+            <rk-number [(value)]="sPallet" [min]="0.0001" [max]="1" [decimals]="4" [stepValue]="0.01" aria="pallet factor" /></div>
+          <div class="field" style="flex-direction:row;align-items:center;gap:10px">
+            <rk-check [(value)]="sLot" aria="lot control" /> <span class="tiny">{{ i18n.t('skus.lotControlled') }}</span>
+          </div>
+          <div class="field" style="flex-direction:row;align-items:center;gap:10px">
+            <rk-check [(value)]="sExpiry" aria="expiry control" /> <span class="tiny">{{ i18n.t('skus.expiryControlled') }}</span>
+          </div>
+        </div>
+        @if (sError()) { <div class="error-box" role="alert">{{ sError() }}</div> }
+        <button type="button" class="btn btn-primary" (click)="createSku()" [disabled]="busy()">
+          {{ i18n.t('skus.new') }}</button>
+      </rk-modal>
+    }
+
     <!-- new contract -->
     @if (contractDepositor(); as depositor) {
       <rk-modal class="wide" [title]="i18n.t('dep.newContract') + ' · ' + depositor.name" (close)="contractDepositor.set(null)">
@@ -160,6 +217,7 @@ export class DepositorsComponent implements OnInit {
   i18n = inject(I18nService);
   api = inject(ApiService);
   toast = inject(ToastStore);
+  master = inject(MasterStore);
 
   depositors = signal<DepositorRow[]>([]);
   loading = signal(true);
@@ -181,6 +239,17 @@ export class DepositorsComponent implements OnInit {
   cMinimum = signal(0);
   tariffLines = signal<TariffLine[]>([{ service: 'STORAGE_PALLET_DAY', price: 2 }]);
   contractError = signal('');
+
+  skuDepositor = signal<DepositorRow | null>(null);
+  skus = signal<Sku[]>([]);
+  sCode = signal('');
+  sDesc = signal('');
+  sEan = signal('');
+  sUnit = signal('UN');
+  sLot = signal(false);
+  sExpiry = signal(true);
+  sPallet = signal(0.01);
+  sError = signal('');
 
   serviceOptions = computed(() => [
     { value: 'STORAGE_PALLET_DAY', label: 'Storage pallet-day' },
@@ -235,6 +304,44 @@ export class DepositorsComponent implements OnInit {
       await this.load();
     } catch (e) {
       this.newError.set((e as ApiFailure).message);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async openSkus(depositor: DepositorRow) {
+    this.skuDepositor.set(depositor);
+    this.sError.set('');
+    await this.master.loadSkus(depositor.id);
+    this.skus.set(this.master.skus());
+  }
+
+  async createSku() {
+    const depositor = this.skuDepositor();
+    if (!depositor || !this.sCode() || !this.sDesc()) {
+      this.sError.set(this.i18n.t('common.required'));
+      return;
+    }
+    this.busy.set(true);
+    this.sError.set('');
+    try {
+      await firstValueFrom(this.api.post('/skus' + '?depositorId=' + depositor.id, {
+        code: this.sCode(),
+        description: this.sDesc(),
+        ean: this.sEan() || undefined,
+        unit: this.sUnit(),
+        palletFactor: this.sPallet(),
+        lotControlled: this.sLot(),
+        expiryControlled: this.sExpiry(),
+      }));
+      this.toast.ok(this.i18n.t('skus.created'));
+      this.sCode.set('');
+      this.sDesc.set('');
+      this.sEan.set('');
+      await this.master.loadSkus(depositor.id);
+      this.skus.set(this.master.skus());
+    } catch (e) {
+      this.sError.set((e as ApiFailure).message);
     } finally {
       this.busy.set(false);
     }

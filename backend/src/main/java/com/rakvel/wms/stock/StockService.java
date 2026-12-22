@@ -160,7 +160,9 @@ public class StockService {
         boolean reduceOnly = type == MovementEntity.MovementType.SHIP
                 || type == MovementEntity.MovementType.ADJUST_OUT;
         if ((moves || reduceOnly) && fromLocation != null) {
-            reduceAt(fromLocation, sku, lotCode, qty);
+            StockEntity.StockStatus preferred = type == MovementEntity.MovementType.SHIP
+                    ? StockEntity.StockStatus.RESERVED : null;
+            reduceAt(fromLocation, sku, lotCode, qty, preferred);
         }
         if (toLocation != null) {
             increaseAt(warehouseId, depositorId, toLocation, sku, lotCode, expiryDate, qty, targetStatus);
@@ -194,11 +196,15 @@ public class StockService {
         return m;
     }
 
-    private void reduceAt(String locationCode, SkuEntity sku, String lotCode, BigDecimal qty) {
+    private void reduceAt(String locationCode, SkuEntity sku, String lotCode, BigDecimal qty,
+                          StockEntity.StockStatus preferredStatus) {
         List<StockEntity> candidates = stocks.findByLocationCodeAndQtyGreaterThan(locationCode, BigDecimal.ZERO)
                 .stream().filter(s -> s.getSkuId().equals(sku.getId())
                         && Objects.equals(s.getLotCode(), lotCode))
-                .sorted(Comparator.comparing(StockEntity::getId)).toList();
+                .sorted(Comparator
+                        .comparing((StockEntity s) -> preferredStatus != null && s.getStatus() == preferredStatus ? 0 : 1)
+                        .thenComparing(StockEntity::getId))
+                .toList();
         BigDecimal remaining = qty;
         for (StockEntity s : candidates) {
             if (remaining.compareTo(BigDecimal.ZERO) <= 0) break;

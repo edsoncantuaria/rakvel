@@ -8,7 +8,7 @@ import { ToastStore } from '../../core/toast.store';
 import { WarehouseStore } from '../../core/warehouse.store';
 import { IconsModule } from '../../ui/icons.module';
 import {  } from 'lucide-angular';
-import { ModalComponent, DrawerComponent } from '../../ui/overlay';
+import { ModalComponent } from '../../ui/overlay';
 import { ComboComponent, ComboOption } from '../../ui/combo';
 import { CalendarComponent, toIso } from '../../ui/calendar';
 import { SwitchComponent } from '../../ui/controls';
@@ -35,7 +35,7 @@ interface Appointment {
 @Component({
   selector: 'rk-docks',
   standalone: true,
-  imports: [FormsModule, DatePipe, IconsModule, ModalComponent, DrawerComponent,
+  imports: [FormsModule, DatePipe, IconsModule, ModalComponent,
     ComboComponent, CalendarComponent, SwitchComponent],
   template: `
     <div class="page">

@@ -91,6 +91,8 @@ interface Segment {
               <div class="menu-panel" role="menu">
                 <div class="menu-label">{{ auth.user()?.email }} · {{ roleLabel() }}</div>
                 @if (isAdmin()) {
+                  <button type="button" class="menu-item" role="menuitem" (click)="go('/admin/warehouses'); userMenu.set(false)">
+                    <lucide-icon name="warehouse" size="15"/> {{ i18n.t('wh.title') }}</button>
                   <button type="button" class="menu-item" role="menuitem" (click)="go('/admin/depositors'); userMenu.set(false)">
                     <lucide-icon name="building-2" size="15"/> {{ i18n.t('index.depositors') }}</button>
                   <button type="button" class="menu-item" role="menuitem" (click)="go('/admin/integrations'); userMenu.set(false)">
@@ -580,7 +582,9 @@ export class AppComponent {
       this.userMenu.set(false);
       this.mobileSheet.set(null);
     });
-    void this.warehouseStore.load();
+    if (this.auth.isLoggedIn() && !this.auth.isDepositor()) {
+      void this.warehouseStore.load();
+    }
   }
 
   @HostListener('document:keydown', ['$event'])

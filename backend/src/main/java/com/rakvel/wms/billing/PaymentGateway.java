@@ -82,8 +82,9 @@ class ProviderGateway implements PaymentGateway {
                     + amount.setScale(2, java.math.RoundingMode.HALF_UP)
                     + ", \"dueDate\": \"" + java.time.LocalDate.now().plusDays(5)
                     + "\", \"description\": \"Invoice " + invoice.getNumber() + "\" }";
+            String path = "mercadopago".equals(provider) ? "/v1/payments" : "/payments";
             HttpRequest.Builder builder = HttpRequest.newBuilder()
-                    .uri(URI.create(base + "/payments"))
+                    .uri(URI.create(base + path))
                     .timeout(Duration.ofSeconds(15))
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(body));

@@ -97,7 +97,8 @@
           },
           "defaultConfiguration": "development",
           "options": {
-            "port": 4287
+            "port": 4287,
+            "proxyConfig": "proxy.conf.json"
           }
         },
         "extract-i18n": {
@@ -106,6 +107,7 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
+            "karmaConfig": "karma.conf.js",
             "polyfills": [
               "zone.js",
               "zone.js/testing"

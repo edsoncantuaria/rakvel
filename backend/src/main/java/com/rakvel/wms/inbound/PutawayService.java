@@ -117,7 +117,9 @@ public class PutawayService {
 
     static String streetOf(String code) {
         String[] parts = code.split("-");
-        return parts.length == 5 ? parts[1] : null;
+        if (parts.length == 5) return parts[1];
+        if (parts.length == 6) return parts[2];
+        return null;
     }
 
     static int streetNumber(String street) {

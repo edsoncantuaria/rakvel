@@ -31,9 +31,6 @@ export class I18nService {
   private initial(): Lang {
     const saved = localStorage.getItem('rakvel.lang') as Lang | null;
     if (saved && DICTS[saved]) return saved;
-    const browser = navigator.language.toLowerCase();
-    if (browser.startsWith('pt')) return 'pt';
-    if (browser.startsWith('es')) return 'es';
     return 'en';
   }
 }

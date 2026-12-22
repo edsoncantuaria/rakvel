@@ -254,6 +254,21 @@ public class OutboundController {
 
     // ------------------------------------------------------------------ packing + shipping
 
+    @GetMapping("/orders/{id}/volumes")
+    public List<Map<String, Object>> volumes(@PathVariable Long id) {
+        orders.findById(id).orElseThrow(() -> ApiException.notFound("order_not_found", "Order not found"));
+        return volumes.findByOrderId(id).stream().map(v -> {
+            Map<String, Object> map = new LinkedHashMap<String, Object>();
+            map.put("id", v.getId());
+            map.put("code", v.getCode());
+            map.put("weightKg", v.getWeightKg());
+            map.put("lengthCm", v.getLengthCm());
+            map.put("widthCm", v.getWidthCm());
+            map.put("heightCm", v.getHeightCm());
+            return map;
+        }).collect(Collectors.toList());
+    }
+
     @PostMapping("/orders/{id}/volumes")
     public Map<String, Object> createVolume(@PathVariable Long id, @Valid @RequestBody Dtos.VolumeIn body) {
         VolumeEntity volume = shippingService.createVolume(id, body.weightKg(), body.lengthCm(),

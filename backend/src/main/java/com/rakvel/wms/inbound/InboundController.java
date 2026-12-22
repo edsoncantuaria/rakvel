@@ -32,7 +32,7 @@ public class InboundController {
         record AppointmentIn(@NotNull Long dockId, @NotNull Instant startsAt, @NotNull Instant endsAt,
                              @NotBlank String carrierName, Long asnId) {}
         record AsnItemIn(@NotNull Long skuId, @NotNull BigDecimal expectedQty) {}
-        record AsnIn(@NotNull Long warehouseId, @NotNull Long depositorId, @NotBlank String carrierName,
+        record AsnIn(@NotNull Long warehouseId, Long depositorId, @NotBlank String carrierName,
                      @NotNull Instant expectedAt, String reference, @NotEmpty List<AsnItemIn> items) {}
         record ReceiptOpenIn(@NotNull Long asnId, Long dockId, @NotBlank String stagingLocation) {}
         record ScanIn(@NotBlank String sku, @NotNull BigDecimal qtyGood, BigDecimal qtyDamaged,

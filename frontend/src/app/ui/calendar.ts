@@ -18,7 +18,7 @@ const DOW_KEYS = ['dow1', 'dow2', 'dow3', 'dow4', 'dow5', 'dow6', 'dow7'];
         <button type="button" class="btn btn-ghost btn-sm" (click)="move(1)" aria-label="next month">&rsaquo;</button>
       </div>
       <div class="cal-grid">
-        @for (d of dowLabels(); track d) { <span class="cal-dow">{{ d }}</span> }
+        @for (d of dowLabels(); track $index) { <span class="cal-dow">{{ d }}</span> }
         @for (cell of cells(); track cell.iso) {
           <button type="button" class="cal-day"
             [class.muted]="!cell.inMonth"

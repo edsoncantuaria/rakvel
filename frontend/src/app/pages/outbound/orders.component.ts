@@ -11,6 +11,7 @@ import { IconsModule } from '../../ui/icons.module';
 import {  } from 'lucide-angular';
 import { ModalComponent, DrawerComponent } from '../../ui/overlay';
 import { ComboComponent } from '../../ui/combo';
+import { RadioComponent } from '../../ui/controls';
 import { TableComponent, Column } from '../../ui/table';
 
 interface OrderItem {
@@ -38,7 +39,7 @@ interface Order {
 @Component({
   selector: 'rk-orders',
   standalone: true,
-  imports: [FormsModule, DatePipe, IconsModule, ModalComponent, DrawerComponent, ComboComponent, TableComponent],
+  imports: [FormsModule, DatePipe, IconsModule, ModalComponent, DrawerComponent, ComboComponent, RadioComponent, TableComponent],
   template: `
     <div class="page">
       <div class="page-head">
@@ -76,8 +77,16 @@ interface Order {
           </div>
           <div class="field"><label>{{ i18n.t('common.carrier') }}</label>
             <input class="input" [(ngModel)]="newCarrier" /></div>
-          <div class="field"><label>{{ i18n.t('order.priority') }}</label>
-            <rk-combo [options]="priorityOptions()" [value]="newPriority()" (change)="newPriority.set($event)" aria="priority" /></div>
+          <div class="field span2"><label>{{ i18n.t('order.priority') }}</label>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;min-height:38px">
+              @for (p of priorityValues; track p) {
+                <span style="display:inline-flex;align-items:center;gap:6px">
+                  <rk-radio [checked]="newPriority() === p" [aria]="p" (picked)="newPriority.set(p)" />
+                  <span class="tiny mono">{{ p }}</span>
+                </span>
+              }
+            </div>
+          </div>
           <div class="field span2"><label>{{ i18n.t('order.window') }} <span class="muted">({{ i18n.t('common.optional') }})</span></label>
             <input class="input mono" [(ngModel)]="newWindow" placeholder="2026-12-24T14:00:00Z" /></div>
         </div>
@@ -175,7 +184,7 @@ export class OrdersComponent implements OnInit {
   statusOptions = computed(() => ['', 'DRAFT', 'ALLOCATED', 'IN_PICKING', 'PICKED', 'PACKING', 'READY', 'SHIPPED', 'CANCELED']
     .map(s => ({ value: s, label: s || this.i18n.t('common.all') })));
 
-  priorityOptions = computed(() => ['LOW', 'NORMAL', 'HIGH', 'URGENT'].map(p => ({ value: p, label: p })));
+  priorityValues = ['LOW', 'NORMAL', 'HIGH', 'URGENT'];
 
   buildColumns() {
     void this.i18n.lang();

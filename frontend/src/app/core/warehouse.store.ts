@@ -17,7 +17,7 @@ export class WarehouseStore {
 
   readonly warehouses = signal<Warehouse[]>([]);
   readonly currentId = signal<number | null>(Number(localStorage.getItem('rakvel.wh') || 0) || null);
-  readonly current = computed(() =>
+  readonly current = computed<Warehouse | null>(() =>
     this.warehouses().find(w => w.id === this.currentId()) ?? this.warehouses()[0] ?? null);
 
   constructor(private api: ApiService) {}

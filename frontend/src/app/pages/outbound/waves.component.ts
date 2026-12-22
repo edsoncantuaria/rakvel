@@ -270,6 +270,8 @@ export class WavesComponent implements OnInit {
   }
 
   async openPick(task: PickTask) {
+    // Replace the pick list with the confirmation dialog so only one dialog stays active.
+    this.wave.set(null);
     this.pickTask.set(task);
     this.pAddress.set('');
     this.pSku.set('');

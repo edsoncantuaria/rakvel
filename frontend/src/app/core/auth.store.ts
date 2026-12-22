@@ -1,5 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
-import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { HttpEvent, HttpHandlerFn, HttpRequest } from '@angular/common/http';
 import { ApiService } from './api.service';
 import { firstValueFrom, Observable } from 'rxjs';
 
@@ -73,20 +73,11 @@ export class AuthStore {
   }
 }
 
-/** Adds the bearer token to every API request. */
-@Injectable()
-export class TokenInterceptor implements HttpInterceptor {
-  constructor(private auth: AuthStore) {}
-
-  intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    const token = this.auth.token();
-    if (token && req.url.includes('/api/')) {
-      return next.handle(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
-    }
-    return next.handle(req);
+/** Functional interceptor registered with provideHttpClient(withInterceptors). */
+export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> {
+  const token = inject(AuthStore).token();
+  if (token && req.url.includes('/api/')) {
+    return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
   }
-}
-
-export function tokenInterceptorFactory(auth: AuthStore): TokenInterceptor {
-  return new TokenInterceptor(auth);
+  return next(req);
 }

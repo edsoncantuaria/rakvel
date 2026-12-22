@@ -22,7 +22,7 @@ import { NumberFieldComponent } from '../../ui/controls';
       <div class="page-head">
         <div>
           <h1>{{ i18n.t('loc.title') }}</h1>
-          <p class="sub muted tiny mono">{{ warehouseStore.current()?.code }}-R03-P02-N1-A</p>
+          <p class="sub muted tiny mono">{{ warehouseStore.current()?.code }}-RSD-R03-P02-N1-A</p>
         </div>
         <button type="button" class="btn btn-primary" (click)="generateOpen.set(true)">
           <lucide-icon name="plus" size="15"/> {{ i18n.t('loc.generate') }}</button>

@@ -1,4 +1,5 @@
 import { Component, inject, signal, OnInit, computed } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ApiService, ApiFailure } from '../../core/api.service';
@@ -23,7 +24,7 @@ interface PackOrder {
 
 interface LabelData {
   code: string;
-  svg: string;
+  svg: string | SafeHtml;
   zpl: string;
   title: string;
   addressLine: string;
@@ -117,8 +118,8 @@ interface LabelData {
       </section>
     </div>
 
-    <!-- volumes modal -->
-    @if (order(); as currentOrder) {
+    <!-- volumes modal (hidden while the label preview is open) -->
+    @if (!label() && order(); as currentOrder) {
       <rk-modal class="wide" [title]="i18n.t('pack.title') + ' · ' + currentOrder.number" (close)="order.set(null)">
         @if (volumes().length > 0) {
           <div class="table-wrap" style="margin-bottom:14px">
@@ -197,6 +198,7 @@ export class PackingComponent implements OnInit {
   api = inject(ApiService);
   warehouseStore = inject(WarehouseStore);
   toast = inject(ToastStore);
+  sanitizer = inject(DomSanitizer);
 
   orders = signal<PackOrder[]>([]);
   shipments = signal<{ id: number; manifestCode: string; orderNumber: string; carrierName: string; status: string }[]>([]);
@@ -245,6 +247,14 @@ export class PackingComponent implements OnInit {
   async openOrder(order: PackOrder) {
     this.order.set(order);
     this.orderError.set('');
+    this.volumes.set([]);
+    try {
+      const list = await firstValueFrom(this.api.get<{ id: number; code: string; weightKg: number; lengthCm: number; widthCm: number; heightCm: number }[]>(
+        `/orders/${order.id}/volumes`));
+      this.volumes.set(list);
+    } catch (e) {
+      this.orderError.set((e as ApiFailure).message);
+    }
   }
 
   async addVolume() {
@@ -259,7 +269,10 @@ export class PackingComponent implements OnInit {
         widthCm: this.vWidth(),
         heightCm: this.vHeight(),
       }));
-      this.toast.ok(this.i18n.t('common.confirm'));
+      const list = await firstValueFrom(this.api.get<{ id: number; code: string; weightKg: number; lengthCm: number; widthCm: number; heightCm: number }[]>(
+        `/orders/${order.id}/volumes`));
+      this.volumes.set(list);
+      this.toast.ok(this.i18n.t('pack.volumeAdded'));
     } catch (e) {
       this.orderError.set((e as ApiFailure).message);
     } finally {
@@ -270,7 +283,7 @@ export class PackingComponent implements OnInit {
   async showLabel(volumeId: number) {
     try {
       const label = await firstValueFrom(this.api.get<LabelData>(`/volumes/${volumeId}/label`));
-      this.label.set(label);
+      this.label.set({ ...label, svg: this.sanitizer.bypassSecurityTrustHtml(label.svg as string) });
     } catch (e) {
       this.toast.error((e as ApiFailure).message);
     }

@@ -335,8 +335,9 @@ import { toIso } from '../../ui/calendar';
       background: var(--steel);
       color: #F6F5F2;
       border-radius: var(--r-3);
-      margin: 0 28px;
+      margin: 0 auto;
       max-width: 1144px;
+      width: calc(100% - 56px);
       padding: 32px;
     }
     .api-section h2 { color: #FFFFFF; }
@@ -381,7 +382,7 @@ import { toIso } from '../../ui/calendar';
       .hero { grid-template-columns: 1fr; gap: 32px; }
       .bill-section { grid-template-columns: 1fr; }
       .api-section { flex-direction: column; }
-      .api-snippet { margin-left: 0; }
+      .api-snippet { margin-left: 0; white-space: normal; overflow-wrap: anywhere; }
     }
 
     @media (prefers-reduced-motion: reduce) {

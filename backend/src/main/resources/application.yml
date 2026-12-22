@@ -34,6 +34,7 @@ springdoc:
 
 management:
   endpoints.web.exposure.include: health,info
+  health.mail.enabled: false
 
 rakvel:
   jwt-secret: ${RAKVEL_JWT_SECRET:dev-only-secret-change-me-generate-with-openssl-rand-base64-48}

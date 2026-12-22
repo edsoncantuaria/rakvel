@@ -1,4 +1,4 @@
-import { Component, input, model, output, signal, forwardRef } from '@angular/core';
+import { Component, input, model, output, signal, forwardRef, effect } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 /** Custom switch (no native input). */
@@ -108,7 +108,7 @@ export class RadioComponent {
       <button type="button" (click)="step(-1)" [disabled]="disabled || value() <= min()"
         aria-label="decrease" tabindex="-1">&minus;</button>
       <input type="text" inputmode="decimal" class="mono"
-        [value]="display()" (change)="onInput($event)" (focus)="focused.set(true)"
+        [value]="text()" (input)="onInput($event)" (focus)="onFocus()"
         (blur)="onBlur()" [disabled]="disabled"
         [attr.aria-label]="aria() || null" />
       <button type="button" (click)="step(1)" [disabled]="disabled || value() >= max()"
@@ -127,36 +127,61 @@ export class NumberFieldComponent implements ControlValueAccessor {
   value = model<number>(0);
   disabled = false;
   focused = signal(false);
+  text = signal('0');
   private onChange: (v: number) => void = () => {};
   private onTouched: () => void = () => {};
 
-  display(): string {
-    const v = this.value();
-    if (this.focused()) return String(v);
+  constructor() {
+    // Keep free typing untouched while focused; format only when the field is not being edited.
+    effect(() => {
+      const v = this.value();
+      if (!this.focused()) {
+        this.text.set(this.format(v));
+      }
+    });
+  }
+
+  format(v: number): string {
     return this.decimals() > 0 ? v.toFixed(this.decimals()) : String(v);
+  }
+
+  display(): string {
+    return this.text();
+  }
+
+  onFocus() {
+    this.focused.set(true);
   }
 
   step(dir: number) {
     const next = Math.min(this.max(), Math.max(this.min(), this.value() + dir * this.stepValue()));
     this.value.set(next);
+    this.text.set(this.format(next));
     this.onChange(next);
     this.onTouched();
   }
 
   onInput(e: Event) {
-    const raw = (e.target as HTMLInputElement).value.replace(',', '.');
-    const parsed = parseFloat(raw);
+    const raw = (e.target as HTMLInputElement).value;
+    this.text.set(raw);
+    const parsed = parseFloat(raw.replace(',', '.'));
     const value = isNaN(parsed) ? this.min() : Math.min(this.max(), Math.max(this.min(), parsed));
     this.value.set(value);
     this.onChange(value);
+    this.onTouched();
   }
 
   onBlur() {
     this.focused.set(false);
+    this.text.set(this.format(this.value()));
     this.onTouched();
   }
 
-  writeValue(v: number | null): void { this.value.set(v ?? 0); }
+  writeValue(v: number | null): void {
+    const next = v ?? 0;
+    this.value.set(next);
+    this.text.set(this.format(next));
+  }
   registerOnChange(fn: (v: number) => void): void { this.onChange = fn; }
   registerOnTouched(fn: () => void): void { this.onTouched = fn; }
   setDisabledState(isDisabled: boolean): void { this.disabled = isDisabled; }
