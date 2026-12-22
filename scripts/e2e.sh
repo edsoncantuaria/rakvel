@@ -3,6 +3,7 @@
 # Usage: bash scripts/e2e.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mkdir -p /tmp/rakvel
 
 BACKEND_PID=""
 FRONTEND_PID=""

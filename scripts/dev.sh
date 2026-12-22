@@ -2,6 +2,7 @@
 # Rakvel — development stack: Postgres (docker) + backend 8187 + frontend 4287.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mkdir -p /tmp/rakvel
 
 docker compose up -d postgres
 ( cd backend && ./mvnw -q spring-boot:run > /tmp/rakvel/rakvel-backend.log 2>&1 & )
