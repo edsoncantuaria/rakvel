@@ -1,0 +1,80 @@
+{
+  "nome": "Rakvel",
+  "slug": "rakvel",
+  "descricao": "WMS multi-galpão para operadores logísticos 3PL: endereçamento porta-palete com geração em lote, recebimento ASN com conferência por leitura e putaway dirigido, estoque por endereço/lote com FEFO e kardex, pedidos com ondas, alocação FEFO/FIFO e rota de separação em serpentina, packing com etiqueta Code 128/ZPL e romaneio, inventário cíclico cego com recontagem, faturamento 3PL com memória de cálculo e parcelas, API v1 com chaves por depositante e webhooks assinados HMAC-SHA256.",
+  "produto": "Produto comercial vendável: WMS multi-galpão para operador logístico 3PL que armazena estoque de vários depositantes e cobra por serviço (armazenagem, movimentação, VAS) com memória de cálculo auditável.",
+  "nomeAvaliacao": {
+    "veredito": "aprovado pelo Edson antes do início (nome já decidido)",
+    "justificativa": "Cunhado tipo startup gringa, curto e pronunciável em pt-BR/EN/ES (RA-kvel); nenhum vizinho do portfólio com o mesmo ataque ou com som próximo.",
+    "dominios": "rakvel.com.br RDAP aparentemente livre (não registrado); rakvel.com registrado por terceiro",
+    "inpi": "não verificado"
+  },
+  "paleta": [
+    "#DEDCD6 piso-concreto",
+    "#F6F5F2 superficie",
+    "#FFFFFF superficie-alta",
+    "#15181C tinta",
+    "#545A62 tinta-secundaria",
+    "#1D4270 azul-montante (estrutura/trilho/mapa)",
+    "#D2561A laranja-longarina (filete/foco/atenção)",
+    "#F2C230 amarelo-etiqueta (etiquetas de endereço/lote)",
+    "#2D6A4F ok",
+    "#A1301F erro"
+  ],
+  "fontes": [
+    "Mona Sans Variable (@fontsource-variable/mona-sans, display até 600 e interface)",
+    "Martian Mono Variable (@fontsource-variable/martian-mono, endereços, SKUs, lotes, códigos, números tabulares)"
+  ],
+  "forma": "etiqueta de endereço/porta-etiqueta retangular com faixa de código em mono, raio 2-4; ícone próprio = quadro porta-palete (dois montantes + três longarinas com uma posição destacada em laranja); sem pílula, sem cartões SaaS repetidos, sem sombra decorativa",
+  "navegacao": "trilho de fluxo superior em azul-montante com segmentos Entrada › Armazenagem › Saída › Faturamento separados por chevron fino e item ativo com filete laranja inferior; à esquerda do trilho, seletor de galpão em etiqueta amarela; à direita, busca Ctrl/Cmd+K e menu do usuário; índice contextual estreito e recolhível abaixo do trilho; celular com barra inferior de 4 etapas + busca e índice em folha deslizante",
+  "anti_padrao": [
+    "hero centralizado + gradiente roxo-azul + glassmorphism + blob",
+    "grid+glow+aurora genérico",
+    "cards SaaS clarinhos repetidos",
+    "sidebar clara genérica ou topbar escura texto+cluster à direita",
+    "pílula, sombra decorativa, carimbo, picote",
+    "contador ou numeração em navegação/abas/filtros",
+    "ilustração inventada no hero",
+    "fonte display pesada ou cartoon",
+    "amarelo como bloco grande (etiqueta só em etiqueta de endereço/lote)",
+    "select/input nativo, alert/confirm/prompt"
+  ],
+  "campo": "piso concreto #DEDCD6 e superfícies #FFFFFF/#F6F5F2; azul-montante #1D4270 domina o trilho de navegação, o mapa de ocupação e títulos de seção; laranja-longarina #D2561A só filete de item ativo, foco e alertas de atenção, nunca bloco grande; amarelo-etiqueta #F2C230 restrito a etiquetas de endereço/lote; ok #2D6A4F, erro #A1301F; tinta #15181C/#545A62; botão primário neutro escuro #15181C",
+  "fingerprint": {
+    "layout": "Landing com um único protagonista: elevação de uma rua porta-palete onde um palete recebido na doca é endereçado por putaway dirigido até a posição sugerida (animação transform/opacity, versão estática em reduced-motion), sem foto competindo e sem grade de cards; app em trilho de fluxo superior azul-montante + índice contextual recolhível à esquerda do conteúdo, com o mapa de ocupação por elevação de rua (prédios × níveis) como tela central; celular em coluna única com barra inferior de 4 etapas e índice em folha deslizante.",
+    "tipografia": "Mona Sans Variable (display até 600 e interface) + Martian Mono Variable (endereços, SKUs, lotes, códigos de barras e números tabulares), embutidas via @fontsource sem CDN.",
+    "cor": "Piso concreto #DEDCD6 com superfícies #FFFFFF/#F6F5F2; azul-montante #1D4270 na estrutura (trilho, mapa, títulos); laranja-longarina #D2561A como filete fino (ativo/foco/atenção); amarelo-etiqueta #F2C230 só em etiquetas de endereço/lote; botão primário neutro escuro; sem campo escuro dominante na área logada.",
+    "forma": "Etiqueta de endereço/porta-etiqueta retangular com faixa de código em mono e furo/aba superior, raio 2-4; ícone próprio = quadro porta-palete (dois montantes + três longarinas, uma posição em laranja); sem pílula, sem sombra decorativa.",
+    "navegacao": "Trilho de fluxo superior em azul-montante com os segmentos da operação em sequência (Entrada › Armazenagem › Saída › Faturamento) separados por chevron fino, item ativo com filete laranja inferior; seletor de galpão em etiqueta amarela à esquerda do trilho; busca Ctrl/Cmd+K e menu do usuário à direita; índice contextual estreito e recolhível abaixo do trilho; barra inferior de 4 etapas + busca no celular.",
+    "movimento": "Ocupação do mapa preenche por escala vertical (scaleY) em cascata leve; padrão stagger/reveal calibrado em 60fps.design; tudo transform/opacity, 150-280ms, prefers-reduced-motion estático; animação da landing = palete percorre doca → pulmão → posição sugerida com faixa de endereço acendendo."
+  },
+  "stack": [
+    "Backend: Java 17, Spring Boot 3.4.x (Web, Validation, Data JPA, Flyway, Security JWT+RBAC, Mail, Actuator), springdoc-openapi, PostgreSQL 16 (H2 nos testes), Maven Wrapper",
+    "Frontend: Angular 19+ standalone + signals, TypeScript estrito, roteamento lazy, i18n próprio EN/pt-BR/es, lucide-angular, @fontsource",
+    "E2E: Playwright (chromium)",
+    "Infra local: docker compose (Postgres host 55487), backend 8187, frontend dev 4287"
+  ],
+  "referenciaNova": "60fps.design (microinteração: padrão stagger/reveal, consultado 21/12/2026) para a cascata de preenchimento scaleY do mapa de ocupação; navbar.gallery para o padrão de trilho segmentado (flow rail); landingfolio.com para a composição da landing de produto logístico; styles.refero.design para calibragem de tokens com produto de logística.",
+  "referenciasCategoria": [
+    "Manhattan Active WM",
+    "Infor WMS / Körber",
+    "ShipHero",
+    "Logiwa",
+    "Extensiv 3PL Warehouse Manager",
+    "Senior WMS",
+    "Lincros"
+  ],
+  "comparacaoVizinhos": {
+    "Selpa": "6/6 diferem: layout (elevação porta-palete + trilho azul vs folha de pedido + topbar clara), tipografia (Mona Sans+Martian Mono vs Red Hat), cor (concreto+azul-montante+laranja filete vs papel pedra+musgo), forma (etiqueta com faixa de código vs canhoto pautado), navegação (trilho de fluxo segmentado azul + índice contextual vs duas faixas claras com abas), movimento (scaleY em cascata vs menu origem+painel).",
+    "Trunva": "6/6 diferem: layout (protagonista elevação de rua vs rota SVG que se desenha), tipografia (Mona Sans+Martian Mono vs Space Grotesk/Work Sans/JetBrains), cor (concreto claro com faixa azul-montante vs petróleo dominante), forma (etiqueta porta-palete vs painéis de rota/nós), navegação (trilho segmentado com chevrons+índice contextual, sem contadores vs cabeçalho 2 linhas com abas de rota e contadores), movimento (scaleY cascata vs marcador percorre rota).",
+    "Krevta": "6/6 diferem: layout (trilho topo+índice vs sidebar asfalto), tipografia (Mona Sans vs Saira/Inter), cor (concreto claro + azul-montante vs asfalto escuro + violeta), forma (etiqueta vs placa/boxes), navegação (trilho de fluxo superior vs planta do pátio+sidebar), movimento (scaleY vs placa desliza).",
+    "Pevra": "6/6 diferem: layout (sem sidebar; trilho+índice contextual vs sidebar grafite colapsável), tipografia (Mona Sans+Martian Mono vs Saira+Karla), cor (concreto+azul-montante vs concreto+amarelo-obra em sidebar grafite), forma (etiqueta porta-palete vs barras de período), navegação (trilho de fluxo azul vs sidebar), movimento (scaleY vs barra assenta).",
+    "Bancada": "5/6 diferem: layout (trilho azul com chevrons+índice vs faixa única+colunas de etapa), tipografia (Mona Sans+Martian Mono vs Titillium), cor (concreto+azul-montante+laranja filete vs cinza frio+cobalto), forma (etiqueta com faixa de código vs ficha picotada), movimento (scaleY vs etapas acendem); ambos navegam no topo, anatomia distinta.",
+    "Zevra": "6/6 diferem: layout (trilho topo azul + índice vs coluna direita laranja), tipografia (Mona Sans vs Inter), cor (concreto+azul-montante vs laranja-queimado dominante), forma (etiqueta vs régua de horas), navegação (trilho superior vs coluna à direita), movimento (scaleY vs encaixe desliza).",
+    "Snipa": "6/6 diferem: layout (trilho horizontal de fluxo vs trilho vertical de ferramentas 64px), tipografia (Mona Sans vs Host Grotesk), cor (concreto claro+azul-montante vs tapete azul médio-escuro), forma (etiqueta vs gabarito de corte), navegação (segmentos horizontais vs rail vertical), movimento (scaleY vs moldura desliza+lâmina).",
+    "Dreviro": "6/6 diferem: layout (trilho topo+índice contextual vs sidebar tinta colapsável+bancada), tipografia (Mona Sans+Martian Mono vs Encode Sans+Inconsolata), cor (concreto+azul-montante vs cinza técnico+azul-sinal), forma (etiqueta vs matriz/bancada), navegação (trilho de fluxo vs sidebar), movimento (scaleY vs linhas assentam)."
+  },
+  "icone": "Quadro porta-palete próprio em SVG: dois montantes azul-aço e três longarinas, com uma posição destacada em laranja-longarina; usado no logotipo e no favicon (nenhum ícone desenhado além da marca; ícones de tela só lucide-angular).",
+  "idiomas": "EN (padrão), pt-BR, es — troca por bandeira SVG própria persistida",
+  "portas": { "backend": 8187, "frontend": 4287, "postgresHost": 55487 }
+}

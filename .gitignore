@@ -1,10 +1,29 @@
+# Node / Angular
 node_modules/
-target/
-dist/
-.angular/
-.env
-*.log
+frontend/.angular/
+frontend/dist/
+coverage/
+npm-debug.log*
+
+# Java / Maven
+backend/target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+
+# Playwright
 test-results/
 playwright-report/
+playwright/.cache/
+
+# Env & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
 .idea/
 .vscode/

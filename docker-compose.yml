@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rakvel-postgres
+    environment:
+      POSTGRES_DB: rakvel
+      POSTGRES_USER: rakvel
+      POSTGRES_PASSWORD: rakvel
+    ports:
+      # Host 55487 (5432 is taken by other services on this machine)
+      - "55487:5432"
+    volumes:
+      - rakvel-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rakvel -d rakvel"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  rakvel-pgdata:
