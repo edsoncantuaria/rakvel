@@ -1,0 +1,10 @@
+node_modules/
+target/
+dist/
+.angular/
+.env
+*.log
+test-results/
+playwright-report/
+.idea/
+.vscode/
